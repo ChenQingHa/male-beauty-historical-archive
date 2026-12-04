@@ -76,7 +76,7 @@ I kept the image features the same and changed the classifier.
 | 106 images | CLIP | 81/104 | 79/104 |
 | 106 images | ImageNet ViT | 82/104 | 79/104 |
 
-On accuracy, the small neural network tied once and scored lower three times. With ViT it found more Yes labels in the pilot, but fewer in the expanded round.
+Adding the hidden layer never improved accuracy. It improved recall and F1 only with ViT in the pilot, where it found one more human Yes. Its only precision gain was less than one percentage point, with ViT in the expanded round.
 
 ### 2. Do different image features help?
 
@@ -89,7 +89,7 @@ I kept the classifier type the same and compared CLIP with ImageNet ViT.
 | 106 images | Linear | 81/104 | 82/104 |
 | 106 images | Small neural network | 79/104 | 79/104 |
 
-Accuracy was close. In the expanded round with the linear classifier, ViT had higher precision, while CLIP found more Yes labels and had a slightly higher F1-score.
+Changing features made a difference of at most one correct answer per comparison. In the expanded round, ViT had higher precision with both classifiers, while CLIP found more Yes labels and had higher F1 with both. In the pilot, ViT with the small network led on recall and F1.
 
 <details>
 <summary>How the four scores are calculated</summary>

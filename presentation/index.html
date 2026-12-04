@@ -75,13 +75,13 @@ figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21re
 <p>I kept the image features the same and changed the classifier.</p>
 <p class="metric-explanation" id="classifier-explanation" aria-live="polite"></p>
 <div class="scroll"><table><thead><tr><th>Round</th><th>Image features</th><th>Linear</th><th>Small neural network</th></tr></thead><tbody id="classifier-results"></tbody></table></div>
-<p class="experimental-conclusion">On accuracy, the small network tied once and scored lower three times. It found more Yes labels with ViT in the pilot, but fewer in the expanded round.</p>
+<p class="experimental-conclusion" id="classifier-conclusion" aria-live="polite"></p>
 </section>
 <section><div class="chart-heading"><h2>Do different image features help?</h2><label>Metric<select id="encoder-metric"></select></label></div>
 <p>I kept the classifier type the same and compared CLIP with ImageNet ViT.</p>
 <p class="metric-explanation" id="encoder-explanation" aria-live="polite"></p>
 <div class="scroll"><table><thead><tr><th>Round</th><th>Classifier</th><th>CLIP</th><th>ImageNet ViT</th></tr></thead><tbody id="encoder-results"></tbody></table></div>
-<p class="experimental-conclusion">Accuracy was close. In the expanded round with the linear classifier, ViT had higher precision, while CLIP found more Yes labels and had a slightly higher F1-score.</p>
+<p class="experimental-conclusion" id="encoder-conclusion" aria-live="polite"></p>
 </section>
 <details class="evidence-drawer" id="model-evidence">
 <summary>Curious about the details?</summary>
