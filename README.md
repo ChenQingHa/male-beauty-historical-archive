@@ -44,14 +44,23 @@ Each overall score pools the known test answers across the seven shared categori
 
 ## Run it
 
-With Python 3.11 or newer, run these from the repository folder:
+With Python 3.11, install the dependencies once from the repository folder:
 
 ```sh
 python -m pip install -r requirements.txt
+```
+
+Reproduce both experiments with one command:
+
+```sh
 python src/run.py
 ```
 
-This uses the saved image features and writes a fresh copy of the results to `reproduced/`.
+This uses `data/image_features.npz` and the saved human annotations. It needs no original images or model downloads. It prints each model’s Accuracy, Precision, Recall and F1, and writes a fresh copy of the results to `reproduced/`.
+
+**Learn it step by step.** Open [demo.ipynb](demo.ipynb) in VS Code or Jupyter, select the same Python environment, and choose **Run All**. The notebook uses the same Python modules and checks its scores against the saved results.
+
+Both entry points were verified on Windows with Python 3.11.9, NumPy 2.4.6, PyTorch 2.6.0 CPU and ipykernel 7.4.0. On Windows, PyTorch may need the Microsoft Visual C++ Redistributable.
 
 [Source code](src/) | [Annotations and features](data/) | [Artwork sources](data/artworks.csv) | [Saved results](results/)
 
