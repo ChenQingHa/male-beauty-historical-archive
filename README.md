@@ -6,9 +6,25 @@ Can CLIP recognize ideas of male beauty from different times and cultures? Where
 
 ## What I tried
 
-I labeled 37 artworks, then expanded to 106. I compared a linear classifier and a small neural network using image features from CLIP and ImageNet ViT. Each round used the same training and test images for every model. Only clear Yes and No answers counted.
+I first changed the words I gave CLIP. Then I labeled 37 artworks, expanded to 106, and compared two image models and two classifiers.
 
 ## What I found
+
+### 1. Does changing the prompt make a difference?
+
+I asked CLIP about six visible attributes in 21 images using three prompt styles. CLIP made its predictions without training on these images.
+
+| Prompt comparison | Predictions that changed |
+|---|---:|
+| Basic vs. descriptive | 49/126 |
+| Basic vs. historical | 43/126 |
+| Descriptive vs. historical | 28/126 |
+
+Wording changed what CLIP predicted. This comparison measured agreement between prompts. It did not establish which wording was more accurate. [Earlier prompt runs and separate zero-shot scoring](results/zero_shot_summary.csv)
+
+### 2. Does changing the model or classifier help?
+
+Within each round, the four models used the same training and test images. The table counts correct answers out of the known test answers across seven shared categories. The detailed results cover all ten.
 
 | Model | 37 images | 106 images |
 |---|---:|---:|
@@ -17,9 +33,11 @@ I labeled 37 artworks, then expanded to 106. I compared a linear classifier and 
 | ImageNet ViT + Linear | 24/33 | 82/104 |
 | ImageNet ViT + Small neural network | 24/33 | 79/104 |
 
-Each number is correct answers out of the known test answers across seven shared categories. The detailed results include all ten categories.
+The four models performed similarly. A more complex classifier did not improve the overall results in these experiments.
 
-Three models tied in the first round. In the second, ImageNet ViT with the linear classifier got one more answer right than CLIP with the linear classifier. Some categories had few or no Yes examples in the test set. The scores show how often the models agreed with my labels. Historical and cultural interpretation still needs more evidence.
+## Back to the big question
+
+The experiments show how much the predictions changed and how often the models agreed with my labels. Some categories had few or no Yes examples in the test set. Judging the historical and cultural meaning of male beauty needs more artworks, sources, and perspectives.
 
 ## Run it
 

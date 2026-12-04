@@ -42,28 +42,41 @@ figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21re
 <main>
 <section><h2>Let's try. (Out of curiosity.)</h2>
 <p>Having learned a few machine learning techniques in this course, I wanted to see how far they could take me.</p>
-<div class="try-list"><p><strong>Try a different classifier</strong><br>Linear vs. a small neural network</p><p><strong>Try different image features</strong><br>CLIP vs. ImageNet ViT</p></div>
+<div class="try-list"><p><strong>Change the words</strong><br>Three ways to prompt CLIP</p><p><strong>Change the model or classifier</strong><br>CLIP vs. ImageNet ViT · Linear vs. small neural network</p></div>
 <p>Not quite an answer to the big question, but a technical starting point.</p>
 </section>
 <section><h2>The artworks and their labels</h2>
 <p><strong>37 images, then 106.</strong> I marked ten attributes Yes, No, or Uncertain. All ten appear in the detailed results. The main scores use the same seven attributes in both rounds.</p>
 <p>All models were evaluated on the same test images. Models that required training were trained on the same training set.</p>
 <div class="split-diagram" id="split-diagram" aria-label="Training and test images in each round"></div>
-<p>Some attributes have only one or two Yes examples in a test set, so their scores can change with a single prediction.</p>
 </section>
 <p id="status" role="status" hidden></p>
-<section><h2>Did a small neural network help?</h2>
-<p>Same image features, two classifiers: a linear model and a small neural network (MLP).</p>
-<div class="scroll"><table><thead><tr><th>Round</th><th>Image features</th><th>Linear</th><th>MLP</th></tr></thead><tbody id="classifier-results"></tbody></table></div>
-<p class="experimental-conclusion" id="classifier-conclusion"></p></section>
-<section><h2>What changed when I switched to CLIP?</h2>
-<p>Same classifier type, two ways to get image features: CLIP and ImageNet ViT. I kept both image models frozen.</p>
-<div class="scroll"><table><thead><tr><th>Round</th><th>Classifier</th><th>ImageNet ViT</th><th>CLIP</th></tr></thead><tbody id="encoder-results"></tbody></table></div>
-<p class="experimental-conclusion" id="encoder-conclusion"></p>
+<section><h2>Does changing the prompt make a difference?</h2>
+<p>I gave CLIP three ways to describe six visible attributes in 21 images. No training was needed.</p>
+<div class="scroll"><table><thead><tr><th>Prompt comparison</th><th>Predictions that changed</th></tr></thead><tbody>
+<tr><td>Basic vs. descriptive</td><td>49/126</td></tr>
+<tr><td>Basic vs. historical</td><td>43/126</td></tr>
+<tr><td>Descriptive vs. historical</td><td>28/126</td></tr>
+</tbody></table></div>
+<p class="experimental-conclusion">Changing the wording changed CLIP’s predictions. This comparison leaves open which wording was more accurate.</p>
+</section>
+<section><h2>Does changing the model or classifier help?</h2>
+<p>CLIP and ImageNet ViT each supplied image features to a linear model and a small neural network.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>37 images</th><th>106 images</th></tr></thead><tbody id="model-results"></tbody></table></div>
+<p class="experimental-conclusion">The four models performed similarly. A more complex classifier did not improve the overall results in these experiments.</p>
 </section>
 <details class="evidence-drawer">
 <summary>Curious about the details?</summary>
 <div class="evidence-content">
+<details><summary>Earlier prompt runs and separate zero-shot scoring</summary>
+<div class="scroll"><table><thead><tr><th>Earlier run</th><th>Recorded result</th></tr></thead><tbody>
+<tr><td>3 images · simple vs. historical wording</td><td>5/9 predictions changed</td></tr>
+<tr><td>21 reviewed images · simple vs. historical wording</td><td>28/63 predictions changed</td></tr>
+<tr><td>37-image round · earlier zero-shot scoring</td><td>100/182 known answers correct</td></tr>
+<tr><td>106-image round · earlier zero-shot scoring</td><td>321/740 known answers correct</td></tr>
+</tbody></table></div>
+<p>The earlier zero-shot scores use a different evaluation setup from the fixed test sets above.</p>
+</details>
 <details><summary>Overall results and model comparisons</summary>
 <div class="scroll"><table><thead><tr><th>Round</th><th>Model</th><th>Correct / scored</th><th>Accuracy</th></tr></thead><tbody id="evidence-overall"></tbody></table></div>
 </details>
@@ -84,6 +97,7 @@ figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21re
 <section class="research-conclusion" aria-labelledby="fail"><h2 class="fail" id="fail">FAIL.</h2>
 <p class="big-question"><strong>The big question remains unanswered.</strong></p>
 <p>I tested the models, but model performance is only one small part of the question.</p>
+<p>Some categories had few or no Yes examples in the test set.</p>
 <div class="needs">
 <p><strong>More images</strong>A larger dataset.</p>
 <p><strong>More reading</strong>Historical and scholarly sources.</p>

@@ -21,6 +21,14 @@ function score(row, metric) {
 
 function showResults() {
   const roundNames = {reviewed_pilot:"37 images",expanded:"106 images"};
+  const results = document.getElementById("model-results");
+  const modelRows = new Map();
+  for (const [key,label] of [["clip-linear","CLIP + Linear"],["clip-mlp","CLIP + Small neural network"],
+                              ["vit-linear","ImageNet ViT + Linear"],["vit-mlp","ImageNet ViT + Small neural network"]]) {
+    const row = results.insertRow();
+    cell(row, label);
+    modelRows.set(key, row);
+  }
   for (const [round, data] of Object.entries(study.rounds)) {
     const overall = data.metrics.filter(r => r.label === "micro");
     const diagram = document.createElement("div");
@@ -36,24 +44,8 @@ function showResults() {
     }
     diagram.append(bar);
     el("split-diagram").append(diagram);
-    const result = name => overall.find(r => r.model === name);
-    for (const [id, name] of [["vit","ImageNet ViT"],["clip","CLIP"]]) {
-      const row = el("classifier-results").insertRow();
-      cell(row, roundNames[round]);
-      cell(row, name);
-      score(row, result(id + "-linear"));
-      score(row, result(id + "-mlp"));
-    }
-    for (const [id, name] of [["linear","Linear"],["mlp","MLP"]]) {
-      const row = el("encoder-results").insertRow();
-      cell(row, roundNames[round]);
-      cell(row, name);
-      score(row, result("vit-" + id));
-      score(row, result("clip-" + id));
-    }
+    for (const metric of overall) score(modelRows.get(metric.model), metric);
   }
-  el("classifier-conclusion").textContent = "The linear models tied for the best score in the first round, alongside ViT with the small network. In the second round, both linear models scored higher than their small networks.";
-  el("encoder-conclusion").textContent = "With the linear classifier, CLIP and ViT tied in the first round. ViT led by one correct answer in the second.";
 }
 
 function setupEvidence() {
