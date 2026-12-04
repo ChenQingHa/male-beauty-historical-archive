@@ -103,10 +103,36 @@ function setupEvidence() {
   update();
 }
 
+function showAnnotationCounts() {
+  const target = el("annotation-counts");
+  for (const [round, rows] of Object.entries(window.annotationCounts || {})) {
+    const table = document.createElement("table");
+    const caption = table.createCaption();
+    caption.textContent = round;
+    const header = table.createTHead().insertRow();
+    for (const label of ["Category","All Yes / No / Uncertain","Test Yes / No / Uncertain"]) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = label;
+      header.append(th);
+    }
+    const body = table.createTBody();
+    for (const values of rows) {
+      const row = body.insertRow();
+      for (const value of values) cell(row,value);
+    }
+    const scroll = document.createElement("div");
+    scroll.className = "scroll";
+    scroll.append(table);
+    target.append(scroll);
+  }
+}
+
 if (study) {
   showResults();
+  showAnnotationCounts();
   if (window.evidencePredictions) {
-    const drawer = document.querySelector(".evidence-drawer");
+    const drawer = el("model-evidence");
     drawer.addEventListener("toggle", () => { if (drawer.open) setupEvidence(); }, {once:true});
   }
 }

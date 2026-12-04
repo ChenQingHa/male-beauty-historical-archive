@@ -50,6 +50,22 @@ figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21re
 <p>All models were evaluated on the same test images. Models that required training were trained on the same training set.</p>
 <div class="split-diagram" id="split-diagram" aria-label="Training and test images in each round"></div>
 </section>
+<section><h2>Beauty isn't always Yes or No.</h2>
+<p><strong>Before asking whether AI can recognize beauty, I found that even labeling beauty was difficult.</strong> Some historical and cultural attributes were hard for me to assign confidently.</p>
+<div class="scroll"><table><thead><tr><th>Round and set</th><th>Yes</th><th>No</th><th>Uncertain</th></tr></thead><tbody>
+<tr><td>37 images · all</td><td>65</td><td>205</td><td>100</td></tr>
+<tr><td>37 images · test</td><td>12</td><td>35</td><td>23</td></tr>
+<tr><td>106 images · all</td><td>188</td><td>552</td><td>320</td></tr>
+<tr><td>106 images · test</td><td>39</td><td>113</td><td>58</td></tr>
+</tbody></table></div>
+<p>All ten categories appear in the detailed results. For the main comparison:</p>
+<div class="scroll"><table><thead><tr><th>Round</th><th>All test answers</th><th>Outside seven shared categories</th><th>Uncertain among the seven</th><th>Scored</th></tr></thead><tbody>
+<tr><td>37 images</td><td>70</td><td>−21</td><td>−16</td><td><strong>33</strong></td></tr>
+<tr><td>106 images</td><td>210</td><td>−63</td><td>−43</td><td><strong>104</strong></td></tr>
+</tbody></table></div>
+<p>The models learn from Yes and No answers only. Uncertain labels are not counted in the accuracy calculation. The results therefore reflect only the labels I could confidently assign. Leaving out uncertain cases may change the reported accuracy.</p>
+<details class="evidence-drawer"><summary>Counts by category</summary><div id="annotation-counts" class="evidence-content"></div></details>
+</section>
 <p id="status" role="status" hidden></p>
 <section><h2>Does a small neural network help?</h2>
 <p>I kept the image features the same and changed the classifier.</p>
@@ -61,7 +77,7 @@ figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21re
 <div class="scroll"><table><thead><tr><th>Round</th><th>Classifier</th><th>CLIP</th><th>ImageNet ViT</th></tr></thead><tbody id="encoder-results"></tbody></table></div>
 <p class="experimental-conclusion">The image models tied twice. ImageNet ViT got one more answer right in each of the other two comparisons.</p>
 </section>
-<details class="evidence-drawer">
+<details class="evidence-drawer" id="model-evidence">
 <summary>Curious about the details?</summary>
 <div class="evidence-content">
 <details><summary>Overall results and model comparisons</summary>

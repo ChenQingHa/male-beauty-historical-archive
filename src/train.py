@@ -30,7 +30,8 @@ def annotations(path):
 
 
 def masked_loss(criterion, logits, targets):
-    # BIG DECISION: an uncertain human answer supplies no positive or negative target.
+    # BIG DECISION: some aesthetic judgments cannot be assigned confidently.
+    # Uncertain remains in the annotation export and contributes no training loss.
     # SMALL STEP: matching [batch, K] tensors become two vectors of known entries.
     # BCEWithLogitsLoss combines the sigmoid and binary cross-entropy; mean gives a scalar.
     known = targets >= 0

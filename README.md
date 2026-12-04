@@ -8,6 +8,61 @@ Can CLIP recognize ideas of male beauty from different times and cultures? Where
 
 I labeled 37 artworks, then expanded to 106. Each round used one training set and one test set shared by all models. The tables count correct answers out of the known test answers across seven shared categories. Detailed results cover all ten.
 
+## Beauty isn't always Yes or No.
+
+**Before asking whether AI can recognize beauty, I found that even labeling beauty was difficult.** Some historical and cultural attributes were hard for me to assign confidently.
+
+| Round and set | Yes | No | Uncertain |
+|---|---:|---:|---:|
+| 37 images · all | 65 | 205 | 100 |
+| 37 images · test (7 images) | 12 | 35 | 23 |
+| 106 images · all | 188 | 552 | 320 |
+| 106 images · test (21 images) | 39 | 113 | 58 |
+
+These counts cover all ten categories. All ten had enough training data to produce predictions. The model learns from the Yes and No answers only.
+
+| Main accuracy | Possible test answers | Outside the seven shared categories | Uncertain among the seven | Scored |
+|---|---:|---:|---:|---:|
+| 37-image round | 7 × 10 = 70 | −21 | −16 | **33** |
+| 106-image round | 21 × 10 = 210 | −63 | −43 | **104** |
+
+The excluded categories still appear in the detailed results. There were no missing test labels or unavailable predictions. Uncertain labels are not counted in the accuracy calculation. The results therefore reflect only the labels I could confidently assign. Leaving out uncertain cases may change the reported accuracy.
+
+<details>
+<summary>Counts by category</summary>
+
+**37-image round**
+
+| Category | All Yes / No / Uncertain | Test Yes / No / Uncertain |
+|---|---:|---:|
+| Classical Idealization | 4 / 18 / 15 | 1 / 3 / 3 |
+| Heroic Masculinity | 2 / 24 / 11 | 0 / 4 / 3 |
+| Idealized Beauty | 4 / 11 / 22 | 1 / 2 / 4 |
+| Sensual Representation | 5 / 18 / 14 | 1 / 3 / 3 |
+| Aristocratic Elegance | 10 / 14 / 13 | 2 / 3 / 2 |
+| Androgynous Beauty | 2 / 31 / 4 | 0 / 6 / 1 |
+| Commercial Male Beauty | 1 / 28 / 8 | 0 / 4 / 3 |
+| Non-Western Aesthetics | 8 / 27 / 2 | 2 / 4 / 1 |
+| Expressive Masculinity | 22 / 11 / 4 | 4 / 2 / 1 |
+| Everyday Masculinity | 7 / 23 / 7 | 1 / 4 / 2 |
+
+**106-image round**
+
+| Category | All Yes / No / Uncertain | Test Yes / No / Uncertain |
+|---|---:|---:|
+| Classical Idealization | 8 / 55 / 43 | 2 / 11 / 8 |
+| Heroic Masculinity | 6 / 68 / 32 | 2 / 12 / 7 |
+| Idealized Beauty | 10 / 44 / 52 | 2 / 10 / 9 |
+| Sensual Representation | 11 / 57 / 38 | 2 / 12 / 7 |
+| Aristocratic Elegance | 36 / 29 / 41 | 7 / 6 / 8 |
+| Androgynous Beauty | 7 / 85 / 14 | 0 / 17 / 4 |
+| Commercial Male Beauty | 4 / 67 / 35 | 2 / 15 / 4 |
+| Non-Western Aesthetics | 36 / 65 / 5 | 8 / 13 / 0 |
+| Expressive Masculinity | 48 / 37 / 21 | 10 / 7 / 4 |
+| Everyday Masculinity | 22 / 45 / 39 | 4 / 10 / 7 |
+
+</details>
+
 ## What I found
 
 ### 1. Does a small neural network help?

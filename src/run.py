@@ -53,6 +53,7 @@ def run_round(name, config, feature_file, output):
                     recorded.append(dict(model=key,image_id=ids[i],label=label,truth=int(targets[i,j]),
                                          logit=value,prediction=None if value is None else int(value >= 0)))
             predictions.extend(recorded)
+            # Keep predictions for inspection. Only human Yes/No entries can be scored.
             known = [row for row in recorded if row["truth"] >= 0 and row["prediction"] is not None]
             per_label = []
             for j, label in enumerate(labels):
@@ -71,6 +72,7 @@ def run_round(name, config, feature_file, output):
                     note = ""
                 per_label.append(dict(model=key,label=label,train_yes=train_yes,test_yes=test_yes,note=note,
                                       **(metrics(subset) if subset else {})))
+            # This second filter is for cross-round comparison only. All ten labels are reported above.
             comparable = [row for row in known if row["label"] in config["comparison_labels"]]
             overall = dict(model=key,label="micro",**metrics(comparable))
             overall["macro_f1"] = float(np.mean([row["f1"] for row in per_label
