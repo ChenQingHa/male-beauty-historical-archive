@@ -16,14 +16,14 @@ Having learned a few machine learning techniques in this course, I wanted to see
 
 ## What I found
 
-**Does a small neural network help?** It never got more answers right overall. It did find one extra Yes with ViT in the first round.
+**Does a small neural network help? Not clear.** It found more of my Yes labels with ViT in the first round. That gain was mixed with other results, and it didn’t hold up in the second round. I don’t see enough evidence that the extra layer generally helps. [Explore the classifier comparison](https://chenqingha.github.io/male-beauty-historical-archive/#classifier-metric)
 
-**Do different image features help?** CLIP and ViT were at most one correct answer apart. In the second round, ViT's Yes answers were more often right, while CLIP found more of my Yes labels.
+**Do different image features help? Again, no clear answer.** In the second round, ViT’s Yes answers were more often right, while CLIP found more of the Yes labels I gave. The first round looked different, so I can’t confidently say which set of features works better overall. [Explore the image-features comparison](https://chenqingha.github.io/male-beauty-historical-archive/#encoder-metric)
 
 Use the interactive website to switch between all four metrics and see how the comparisons change.
 
 <details>
-<summary>All four scores and what they show</summary>
+<summary>All four scores</summary>
 
 | Round | Model | Accuracy | Precision | Recall | F1-score |
 |---|---|---:|---:|---:|---:|
@@ -35,13 +35,6 @@ Use the interactive website to switch between all four metrics and see how the c
 | 106 images | CLIP + Small neural network | 76.0% (79/104) | 66.7% | 57.1% | 61.5% |
 | 106 images | ImageNet ViT + Linear | 78.8% (82/104) | 74.1% | 57.1% | 64.5% |
 | 106 images | ImageNet ViT + Small neural network | 76.0% (79/104) | 75.0% | 42.9% | 54.5% |
-
-| Metric | Changing the classifier | Changing the image features |
-|---|---|---|
-| Accuracy | The small network tied once and scored lower three times. | CLIP and ViT were at most one correct answer apart. |
-| Precision | The small network improved slightly in one comparison, with ViT in the second round. | They tied in the first round. ViT's Yes answers were more often right in the second. |
-| Recall | With ViT, the small network found one extra Yes in the first round. It found fewer in the other three comparisons. | CLIP found more Yes labels with either classifier in the second round. ViT found more with the small network in the first. |
-| F1-score | The small network scored higher once, with ViT in the first round. | CLIP scored higher with either classifier in the second round. In the first round, the linear models tied and ViT scored higher with the small network. |
 
 Each overall score pools the known test answers across the seven shared categories before calculating the metric (micro averaging). Accuracy counts all correct answers. Precision starts from predicted Yes answers, recall starts from human Yes answers, and F1 balances precision and recall. Blank scores mean the metric had no relevant cases.
 
@@ -64,6 +57,6 @@ This uses the saved image features and writes a fresh copy of the results to `re
 
 ## FAIL.
 
-**The big question remains unanswered.** I tested how often the models agreed with my labels. Some categories had few or no Yes examples in the test set. Studying the bigger question would take more images, more reading, and a wider range of cultures and periods.
+**The big question remains unanswered.** The experiments showed me where the models agreed with my labels and where they struggled. Some categories had few or no Yes examples in the test set. Understanding what people considered beautiful would take more images, more reading, and a wider range of cultures and periods.
 
 **A starting point, not an answer.**
