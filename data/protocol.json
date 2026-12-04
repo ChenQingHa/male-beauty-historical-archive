@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "seed": 42,
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "comparison_labels": [
+    "Classical Idealization",
+    "Idealized Beauty",
+    "Sensual Representation",
+    "Aristocratic Elegance",
+    "Non-Western Aesthetics",
+    "Expressive Masculinity",
+    "Everyday Masculinity"
+  ],
+  "labels": [
+    "Classical Idealization",
+    "Heroic Masculinity",
+    "Idealized Beauty",
+    "Sensual Representation",
+    "Aristocratic Elegance",
+    "Androgynous Beauty",
+    "Commercial Male Beauty",
+    "Non-Western Aesthetics",
+    "Expressive Masculinity",
+    "Everyday Masculinity"
+  ],
+  "encoders": {
+    "vit": {
+      "model": "google/vit-base-patch16-224",
+      "revision": "3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3",
+      "resolution": 224,
+      "patch": 16,
+      "hidden": 768,
+      "embedding": 768,
+      "objective": "Supervised image classification: ImageNet-21k, then ImageNet-1k",
+      "readout": "Final normalized CLS token"
+    },
+    "clip": {
+      "model": "openai/clip-vit-base-patch32",
+      "revision": "bf8895cff1da285aa497db31204d14464adcaa7c",
+      "resolution": 224,
+      "patch": 32,
+      "hidden": 768,
+      "embedding": 512,
+      "objective": "Contrastive image–text matching during pretraining",
+      "readout": "Projected visual CLS token"
+    }
+  },
+  "annotation_sha256": {
+    "pilot": "da7e3f6b07e56dd7c69951ceb1e909efd3ae0c39a69ecc2ab19556e59b255120",
+    "expanded": "552b11170d523e9f2cdb9d42cb24eb8f37216090cf1df8d7ecc202fa7a7500bc"
+  }
+}

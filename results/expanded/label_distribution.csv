@@ -1,0 +1,21 @@
+split,label,images,yes,no,uncertain,missing
+train,Classical Idealization,85,6,44,35,0
+train,Heroic Masculinity,85,4,56,25,0
+train,Idealized Beauty,85,8,34,43,0
+train,Sensual Representation,85,9,45,31,0
+train,Aristocratic Elegance,85,29,23,33,0
+train,Androgynous Beauty,85,7,68,10,0
+train,Commercial Male Beauty,85,2,52,31,0
+train,Non-Western Aesthetics,85,28,52,5,0
+train,Expressive Masculinity,85,38,30,17,0
+train,Everyday Masculinity,85,18,35,32,0
+test,Classical Idealization,21,2,11,8,0
+test,Heroic Masculinity,21,2,12,7,0
+test,Idealized Beauty,21,2,10,9,0
+test,Sensual Representation,21,2,12,7,0
+test,Aristocratic Elegance,21,7,6,8,0
+test,Androgynous Beauty,21,0,17,4,0
+test,Commercial Male Beauty,21,2,15,4,0
+test,Non-Western Aesthetics,21,8,13,0,0
+test,Expressive Masculinity,21,10,7,4,0
+test,Everyday Masculinity,21,4,10,7,0
