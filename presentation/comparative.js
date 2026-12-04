@@ -10,16 +10,16 @@ const measures = {
 const measureValues = row => Object.keys(measures).map(key=>percent(row[key]));
 const conclusions = {
   classifier:{
-    accuracy:"Adding the hidden layer did not increase the number correct in any of the four comparisons. It tied once and lost one to three correct answers in the others.",
-    precision:"Precision rose only with ViT in the 106-image round, from 74.1% to 75.0%. The network made fewer incorrect Yes predictions, and also fewer correct Yes predictions.",
-    recall:"Recall rose only with ViT in the pilot: the network found 6 of 12 human Yes labels, compared with 5 for the linear head. Recall fell in the other three comparisons.",
-    f1:"F1 rose only with ViT in the pilot, from 52.6% to 57.1%. It fell in the other three comparisons."
+    accuracy:"The small network did not get more answers right in either round.",
+    precision:"The small network's Yes answers were slightly more reliable in one comparison. In the other three, they were less reliable.",
+    recall:"The small network found one extra Yes with ViT in the first round. Everywhere else, it found fewer.",
+    f1:"The small network scored higher once and lower three times. I don't see a clear benefit from adding the extra layer."
   },
   encoder:{
-    accuracy:"Changing image features made a difference of at most one correct answer per comparison. ViT led twice and tied twice.",
-    precision:"Both feature sets tied in the pilot. With 106 images, ViT had higher precision with either classifier, so its Yes predictions agreed with the human labels more often.",
-    recall:"ViT found more Yes labels with the small network in the pilot. With 106 images, CLIP found more with either classifier: 22 vs. 20 with the linear head and 20 vs. 15 with the small network.",
-    f1:"ViT had higher F1 with the small network in the pilot; the linear heads tied. With 106 images, CLIP had higher F1 with either classifier."
+    accuracy:"CLIP and ViT were at most one correct answer apart. That's too close to pick a clear winner.",
+    precision:"They tied in the first round. In the second round, ViT's Yes answers were more often right.",
+    recall:"CLIP found more of my Yes labels in the second round. In the first round, ViT found more with the small network.",
+    f1:"CLIP scored higher in the second round. The first round gave a different picture, so I wouldn't pick one model as the winner."
   }
 };
 
