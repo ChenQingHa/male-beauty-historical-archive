@@ -1,0 +1,3 @@
+# The runner checks these original annotation exports byte for byte.
+/data/pilot.json -text
+/data/expanded.csv -text
