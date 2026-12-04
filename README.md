@@ -10,7 +10,7 @@ I labeled 37 artworks, then expanded to 106. Each round used one training set an
 
 ## Beauty isn't always Yes or No.
 
-**Before asking whether AI can recognize beauty, I found that even labeling beauty was difficult.** Some historical and cultural attributes were hard for me to assign confidently.
+**Before asking whether AI can recognize beauty, I found that even labeling beauty was difficult.** For some artworks, I found too few sources, and the distance between my own context and theirs made it hard to judge confidently what counted as beauty in that time and culture.
 
 | Round and set | Yes | No | Uncertain |
 |---|---:|---:|---:|
