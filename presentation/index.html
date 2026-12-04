@@ -28,6 +28,10 @@ figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21re
 .try-list p{background:#e7efe6}
 .score-bar{display:block;width:100%;height:.3rem;margin:.25rem 0;background:#e1e9e1;border-radius:1rem;overflow:hidden}
 .score-bar i{display:block;height:100%;background:#437764;border-radius:inherit}
+.chart-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.chart-heading label{margin-left:auto;display:flex;align-items:center;gap:.4rem;font-size:.875rem}
+.chart-heading select{min-height:44px;font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:.35rem;padding:.25rem}
+.metric-explanation{font-size:.875rem;margin:.25rem 0 .55rem}
 .research-conclusion{margin:1.6rem 0;padding:clamp(1.25rem,5vw,3rem);background:#162e24;color:#fff4df;border-radius:.65rem}
 .research-conclusion .fail{font-size:clamp(5rem,16vw,11rem);line-height:.85;color:#f4bd7d;margin:0 0 .45em}
 .research-conclusion .big-question{font:normal clamp(1.6rem,4vw,2.7rem)/1.1 Georgia,serif}
@@ -67,28 +71,31 @@ figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21re
 <details class="evidence-drawer"><summary>Counts by category</summary><div id="annotation-counts" class="evidence-content"></div></details>
 </section>
 <p id="status" role="status" hidden></p>
-<section><h2>Does a small neural network help?</h2>
+<section><div class="chart-heading"><h2>Does a small neural network help?</h2><label>Metric<select id="classifier-metric"></select></label></div>
 <p>I kept the image features the same and changed the classifier.</p>
+<p class="metric-explanation" id="classifier-explanation" aria-live="polite"></p>
 <div class="scroll"><table><thead><tr><th>Round</th><th>Image features</th><th>Linear</th><th>Small neural network</th></tr></thead><tbody id="classifier-results"></tbody></table></div>
-<p class="experimental-conclusion">The small neural network tied once and scored lower in the other three comparisons.</p>
+<p class="experimental-conclusion">On accuracy, the small network tied once and scored lower three times. It found more Yes labels with ViT in the pilot, but fewer in the expanded round.</p>
 </section>
-<section><h2>Do different image features help?</h2>
+<section><div class="chart-heading"><h2>Do different image features help?</h2><label>Metric<select id="encoder-metric"></select></label></div>
 <p>I kept the classifier type the same and compared CLIP with ImageNet ViT.</p>
+<p class="metric-explanation" id="encoder-explanation" aria-live="polite"></p>
 <div class="scroll"><table><thead><tr><th>Round</th><th>Classifier</th><th>CLIP</th><th>ImageNet ViT</th></tr></thead><tbody id="encoder-results"></tbody></table></div>
-<p class="experimental-conclusion">The image models tied twice. ImageNet ViT got one more answer right in each of the other two comparisons.</p>
+<p class="experimental-conclusion">Accuracy was close. In the expanded round with the linear classifier, ViT had higher precision, while CLIP found more Yes labels and had a slightly higher F1-score.</p>
 </section>
 <details class="evidence-drawer" id="model-evidence">
 <summary>Curious about the details?</summary>
 <div class="evidence-content">
 <details><summary>Overall results and model comparisons</summary>
-<div class="scroll"><table><thead><tr><th>Round</th><th>Model</th><th>Correct / scored</th><th>Accuracy</th></tr></thead><tbody id="evidence-overall"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Round</th><th>Model</th><th>Correct / scored</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr></thead><tbody id="evidence-overall"></tbody></table></div>
 </details>
 <div class="evidence-filters">
 <label>Round<select id="evidence-round"></select></label>
 <label>Model<select id="evidence-model"></select></label>
 </div>
 <details><summary>Results by aesthetic attribute</summary>
-<div class="scroll"><table><thead><tr><th>Attribute</th><th>Correct / scored</th><th>Human Yes found</th><th>Note</th></tr></thead><tbody id="evidence-attributes"></tbody></table></div>
+<p class="metric-explanation">N/A means the metric has no relevant cases, or there was insufficient data to score it.</p>
+<div class="scroll"><table><thead><tr><th>Attribute</th><th>Correct / scored</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Note</th></tr></thead><tbody id="evidence-attributes"></tbody></table></div>
 </details>
 <details><summary>Individual image predictions</summary>
 <div class="evidence-filters"><label>Artwork<select id="evidence-image"></select></label></div>

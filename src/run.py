@@ -75,8 +75,9 @@ def run_round(name, config, feature_file, output):
             # This second filter is for cross-round comparison only. All ten labels are reported above.
             comparable = [row for row in known if row["label"] in config["comparison_labels"]]
             overall = dict(model=key,label="micro",**metrics(comparable))
-            overall["macro_f1"] = float(np.mean([row["f1"] for row in per_label
-                                                 if row["label"] in config["comparison_labels"] and "f1" in row]))
+            class_f1 = [row["f1"] for row in per_label if row["label"] in config["comparison_labels"]
+                        and row.get("f1") is not None]
+            overall["macro_f1"] = float(np.mean(class_f1)) if class_f1 else None
             scores.extend([overall,*per_label])
     directory = output / name
     directory.mkdir(parents=True,exist_ok=True)

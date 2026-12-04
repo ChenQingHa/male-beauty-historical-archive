@@ -76,7 +76,7 @@ I kept the image features the same and changed the classifier.
 | 106 images | CLIP | 81/104 | 79/104 |
 | 106 images | ImageNet ViT | 82/104 | 79/104 |
 
-The small neural network tied once and scored lower in the other three comparisons.
+On accuracy, the small neural network tied once and scored lower three times. With ViT it found more Yes labels in the pilot, but fewer in the expanded round.
 
 ### 2. Do different image features help?
 
@@ -89,7 +89,23 @@ I kept the classifier type the same and compared CLIP with ImageNet ViT.
 | 106 images | Linear | 81/104 | 82/104 |
 | 106 images | Small neural network | 79/104 | 79/104 |
 
-The image models tied twice. ImageNet ViT got one more answer right in each of the other two comparisons.
+Accuracy was close. In the expanded round with the linear classifier, ViT had higher precision, while CLIP found more Yes labels and had a slightly higher F1-score.
+
+<details>
+<summary>How the four scores are calculated</summary>
+
+| Metric | What it asks | Formula |
+|---|---|---|
+| Accuracy | How many predictions were correct? | (TP + TN) / scored answers |
+| Precision | How many predicted Yes labels were correct? | TP / (TP + FP) |
+| Recall | How many actual Yes labels were found? | TP / (TP + FN) |
+| F1-score | How well did the model balance precision and recall? | 2 × TP / (2 × TP + FP + FN) |
+
+TP is a correct Yes, TN a correct No, FP a Yes predicted for a No, and FN a No predicted for a Yes. Overall results pool all known answers across the seven shared categories before calculating each score (**micro averaging**). Per-category scores use only that category. Uncertain is excluded throughout. A zero denominator gives **N/A** (a blank CSV field).
+
+[37-image scores](results/pilot/metrics.csv) · [106-image scores](results/expanded/metrics.csv)
+
+</details>
 
 ## Back to the big question
 

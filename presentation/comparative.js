@@ -1,6 +1,13 @@
 ﻿const study = window.study;
 const el = id => document.getElementById(id);
-const percent = value => (100 * value).toFixed(1) + "%";
+const percent = value => Number.isFinite(value) ? (100 * value).toFixed(1) + "%" : "N/A";
+const measures = {
+  accuracy:["Accuracy","How many predictions were correct?"],
+  precision:["Precision","How many predicted Yes labels were correct?"],
+  recall:["Recall","How many actual Yes labels were found?"],
+  f1:["F1-score","How well did the model balance precision and recall?"]
+};
+const measureValues = row => Object.keys(measures).map(key=>percent(row[key]));
 
 function cell(row, value) {
   const item = row.insertCell();
@@ -8,21 +15,48 @@ function cell(row, value) {
   return item;
 }
 
-function score(row, metric) {
-  const item = cell(row, percent(metric.accuracy));
+function score(row, value) {
+  const item = cell(row, percent(value));
+  if (!Number.isFinite(value)) return;
   const bar = document.createElement("span");
   bar.className = "score-bar";
   bar.setAttribute("aria-hidden", "true");
   const fill = document.createElement("i");
-  fill.style.width = percent(metric.accuracy);
+  fill.style.width = percent(value);
   bar.append(fill);
   item.append(bar);
 }
 
 function showResults() {
   const roundNames = {reviewed_pilot:"37 images",expanded:"106 images"};
+  const charts = {
+    classifier:[["CLIP","clip-linear","clip-mlp"],["ImageNet ViT","vit-linear","vit-mlp"]],
+    encoder:[["Linear","clip-linear","vit-linear"],["Small neural network","clip-mlp","vit-mlp"]]
+  };
+  for (const [chart, comparisons] of Object.entries(charts)) {
+    const select = el(chart+"-metric");
+    select.replaceChildren(...Object.entries(measures).map(([key,[name]])=>new Option(name,key)));
+    function render() {
+      const metric = select.value;
+      el(chart+"-explanation").textContent = measures[metric].join(" · ");
+      const table = el(chart+"-results");
+      table.replaceChildren();
+      for (const [round, data] of Object.entries(study.rounds)) {
+        const overall = data.metrics.filter(r=>r.label==="micro");
+        const result = name => overall.find(r=>r.model===name)[metric];
+        for (const [label,left,right] of comparisons) {
+          const row = table.insertRow();
+          cell(row,roundNames[round]);
+          cell(row,label);
+          score(row,result(left));
+          score(row,result(right));
+        }
+      }
+    }
+    select.onchange = render;
+    render();
+  }
   for (const [round, data] of Object.entries(study.rounds)) {
-    const overall = data.metrics.filter(r => r.label === "micro");
     const diagram = document.createElement("div");
     diagram.textContent = roundNames[round];
     const bar = document.createElement("div");
@@ -36,21 +70,6 @@ function showResults() {
     }
     diagram.append(bar);
     el("split-diagram").append(diagram);
-    const result = name => overall.find(r=>r.model===name);
-    for (const [encoder,name] of [["clip","CLIP"],["vit","ImageNet ViT"]]) {
-      const row = el("classifier-results").insertRow();
-      cell(row,roundNames[round]);
-      cell(row,name);
-      score(row,result(encoder+"-linear"));
-      score(row,result(encoder+"-mlp"));
-    }
-    for (const [head,name] of [["linear","Linear"],["mlp","Small neural network"]]) {
-      const row = el("encoder-results").insertRow();
-      cell(row,roundNames[round]);
-      cell(row,name);
-      score(row,result("clip-"+head));
-      score(row,result("vit-"+head));
-    }
   }
 }
 
@@ -67,7 +86,7 @@ function setupEvidence() {
   const labelText = {"1":"Yes","0":"No","-1":"Uncertain","-2":"Missing"};
   for (const [name,data] of Object.entries(study.rounds)) {
     for (const r of data.metrics.filter(r => r.label === "micro")) {
-      addRow("evidence-overall",[rounds[name],models[r.model],(r.tp+r.tn)+"/"+r.n,percent(r.accuracy)]);
+      addRow("evidence-overall",[rounds[name],models[r.model],(r.tp+r.tn)+"/"+r.n,...measureValues(r)]);
     }
   }
   options(round,Object.entries(rounds));
@@ -90,7 +109,7 @@ function setupEvidence() {
     el("evidence-attributes").replaceChildren();
     for (const r of study.rounds[round.value].metrics) {
       if (r.model !== model.value || r.label === "micro") continue;
-      addRow("evidence-attributes",[r.label,r.n ? (r.tp+r.tn)+"/"+r.n : "N/A",r.n && r.test_yes ? r.tp+"/"+r.test_yes : "N/A",r.note || ""]);
+      addRow("evidence-attributes",[r.label,r.n ? (r.tp+r.tn)+"/"+r.n : "N/A",...measureValues(r),r.note || ""]);
     }
     const previous = artwork.value;
     const artworks = Object.entries(window.evidencePredictions[round.value]);

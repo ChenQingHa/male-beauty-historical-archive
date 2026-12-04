@@ -1,45 +1,45 @@
 model,label,n,tn,fp,fn,tp,bce,accuracy,precision,recall,f1,macro_f1,train_yes,test_yes,note
 clip-linear,micro,33,19,2,7,5,0.5446049130509117,0.7272727272727273,0.7142857142857143,0.4166666666666667,0.5263157894736842,0.20952380952380953,,,
-clip-linear,Classical Idealization,4,3,0,1,0,0.5648324625080439,0.75,0.0,0.0,0.0,,3,1,Limited positive samples.
-clip-linear,Heroic Masculinity,4,4,0,0,0,0.35239322399545203,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-clip-linear,Idealized Beauty,3,2,0,1,0,0.6713975408340427,0.6666666666666666,0.0,0.0,0.0,,3,1,Limited positive samples.
-clip-linear,Sensual Representation,4,3,0,1,0,0.5392352036760535,0.75,0.0,0.0,0.0,,4,1,Limited positive samples.
+clip-linear,Classical Idealization,4,3,0,1,0,0.5648324625080439,0.75,,0.0,0.0,,3,1,Limited positive samples.
+clip-linear,Heroic Masculinity,4,4,0,0,0,0.35239322399545203,1.0,,,,,2,0,No positive test samples.
+clip-linear,Idealized Beauty,3,2,0,1,0,0.6713975408340427,0.6666666666666666,,0.0,0.0,,3,1,Limited positive samples.
+clip-linear,Sensual Representation,4,3,0,1,0,0.5392352036760535,0.75,,0.0,0.0,,4,1,Limited positive samples.
 clip-linear,Aristocratic Elegance,5,3,0,1,1,0.6003179059487564,0.8,1.0,0.5,0.6666666666666666,,8,2,Limited positive samples.
-clip-linear,Androgynous Beauty,6,6,0,0,0,0.2993560346165249,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-clip-linear,Commercial Male Beauty,4,4,0,0,0,0.25517231240980387,1.0,0.0,0.0,0.0,,1,0,No positive test samples.
-clip-linear,Non-Western Aesthetics,6,4,0,2,0,0.5249695324642151,0.6666666666666666,0.0,0.0,0.0,,6,2,Limited positive samples.
+clip-linear,Androgynous Beauty,6,6,0,0,0,0.2993560346165249,1.0,,,,,2,0,No positive test samples.
+clip-linear,Commercial Male Beauty,4,4,0,0,0,0.25517231240980387,1.0,,,,,1,0,No positive test samples.
+clip-linear,Non-Western Aesthetics,6,4,0,2,0,0.5249695324642151,0.6666666666666666,,0.0,0.0,,6,2,Limited positive samples.
 clip-linear,Expressive Masculinity,6,0,2,0,4,0.514660852598523,0.6666666666666666,0.6666666666666666,1.0,0.8,,18,4,
-clip-linear,Everyday Masculinity,5,4,0,1,0,0.46042540066427196,0.8,0.0,0.0,0.0,,6,1,Limited positive samples.
+clip-linear,Everyday Masculinity,5,4,0,1,0,0.46042540066427196,0.8,,0.0,0.0,,6,1,Limited positive samples.
 clip-mlp,micro,33,19,2,8,4,0.5757636087361128,0.696969696969697,0.6666666666666666,0.3333333333333333,0.4444444444444444,0.1142857142857143,,,
-clip-mlp,Classical Idealization,4,3,0,1,0,0.5673922464279253,0.75,0.0,0.0,0.0,,3,1,Limited positive samples.
-clip-mlp,Heroic Masculinity,4,4,0,0,0,0.34211100564747127,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-clip-mlp,Idealized Beauty,3,2,0,1,0,0.7142853823137196,0.6666666666666666,0.0,0.0,0.0,,3,1,Limited positive samples.
-clip-mlp,Sensual Representation,4,3,0,1,0,0.6304425211299618,0.75,0.0,0.0,0.0,,4,1,Limited positive samples.
-clip-mlp,Aristocratic Elegance,5,3,0,2,0,0.629001033788868,0.6,0.0,0.0,0.0,,8,2,Limited positive samples.
-clip-mlp,Androgynous Beauty,6,6,0,0,0,0.20541851400156683,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-clip-mlp,Commercial Male Beauty,4,4,0,0,0,0.2752846779390865,1.0,0.0,0.0,0.0,,1,0,No positive test samples.
-clip-mlp,Non-Western Aesthetics,6,4,0,2,0,0.5529608617455231,0.6666666666666666,0.0,0.0,0.0,,6,2,Limited positive samples.
+clip-mlp,Classical Idealization,4,3,0,1,0,0.5673922464279253,0.75,,0.0,0.0,,3,1,Limited positive samples.
+clip-mlp,Heroic Masculinity,4,4,0,0,0,0.34211100564747127,1.0,,,,,2,0,No positive test samples.
+clip-mlp,Idealized Beauty,3,2,0,1,0,0.7142853823137196,0.6666666666666666,,0.0,0.0,,3,1,Limited positive samples.
+clip-mlp,Sensual Representation,4,3,0,1,0,0.6304425211299618,0.75,,0.0,0.0,,4,1,Limited positive samples.
+clip-mlp,Aristocratic Elegance,5,3,0,2,0,0.629001033788868,0.6,,0.0,0.0,,8,2,Limited positive samples.
+clip-mlp,Androgynous Beauty,6,6,0,0,0,0.20541851400156683,1.0,,,,,2,0,No positive test samples.
+clip-mlp,Commercial Male Beauty,4,4,0,0,0,0.2752846779390865,1.0,,,,,1,0,No positive test samples.
+clip-mlp,Non-Western Aesthetics,6,4,0,2,0,0.5529608617455231,0.6666666666666666,,0.0,0.0,,6,2,Limited positive samples.
 clip-mlp,Expressive Masculinity,6,0,2,0,4,0.5482487512935886,0.6666666666666666,0.6666666666666666,1.0,0.8,,18,4,
-clip-mlp,Everyday Masculinity,5,4,0,1,0,0.46274820478800044,0.8,0.0,0.0,0.0,,6,1,Limited positive samples.
+clip-mlp,Everyday Masculinity,5,4,0,1,0,0.46274820478800044,0.8,,0.0,0.0,,6,1,Limited positive samples.
 vit-linear,micro,33,19,2,7,5,0.5484308492831137,0.7272727272727273,0.7142857142857143,0.4166666666666667,0.5263157894736842,0.22222222222222218,,,
-vit-linear,Classical Idealization,4,3,0,1,0,0.5177069196209745,0.75,0.0,0.0,0.0,,3,1,Limited positive samples.
-vit-linear,Heroic Masculinity,4,4,0,0,0,0.31978177810856334,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-vit-linear,Idealized Beauty,3,2,0,1,0,0.7151606893298689,0.6666666666666666,0.0,0.0,0.0,,3,1,Limited positive samples.
-vit-linear,Sensual Representation,4,3,0,1,0,0.49082340589017603,0.75,0.0,0.0,0.0,,4,1,Limited positive samples.
+vit-linear,Classical Idealization,4,3,0,1,0,0.5177069196209745,0.75,,0.0,0.0,,3,1,Limited positive samples.
+vit-linear,Heroic Masculinity,4,4,0,0,0,0.31978177810856334,1.0,,,,,2,0,No positive test samples.
+vit-linear,Idealized Beauty,3,2,0,1,0,0.7151606893298689,0.6666666666666666,,0.0,0.0,,3,1,Limited positive samples.
+vit-linear,Sensual Representation,4,3,0,1,0,0.49082340589017603,0.75,,0.0,0.0,,4,1,Limited positive samples.
 vit-linear,Aristocratic Elegance,5,3,0,1,1,0.6495738995620448,0.8,1.0,0.5,0.6666666666666666,,8,2,Limited positive samples.
-vit-linear,Androgynous Beauty,6,6,0,0,0,0.3039390419857841,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-vit-linear,Commercial Male Beauty,4,4,0,0,0,0.22434449288338001,1.0,0.0,0.0,0.0,,1,0,No positive test samples.
-vit-linear,Non-Western Aesthetics,6,4,0,2,0,0.5611372417493813,0.6666666666666666,0.0,0.0,0.0,,6,2,Limited positive samples.
+vit-linear,Androgynous Beauty,6,6,0,0,0,0.3039390419857841,1.0,,,,,2,0,No positive test samples.
+vit-linear,Commercial Male Beauty,4,4,0,0,0,0.22434449288338001,1.0,,,,,1,0,No positive test samples.
+vit-linear,Non-Western Aesthetics,6,4,0,2,0,0.5611372417493813,0.6666666666666666,,0.0,0.0,,6,2,Limited positive samples.
 vit-linear,Expressive Masculinity,6,1,1,0,4,0.49458223930107087,0.8333333333333334,0.8,1.0,0.8888888888888888,,18,4,
 vit-linear,Everyday Masculinity,5,3,1,1,0,0.46728565443912207,0.6,0.0,0.0,0.0,,6,1,Limited positive samples.
 vit-mlp,micro,33,18,3,6,6,0.5461462247606291,0.7272727272727273,0.6666666666666666,0.5,0.5714285714285714,0.2285714285714286,,,
-vit-mlp,Classical Idealization,4,3,0,1,0,0.4534181739499484,0.75,0.0,0.0,0.0,,3,1,Limited positive samples.
-vit-mlp,Heroic Masculinity,4,4,0,0,0,0.17744038713959204,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-vit-mlp,Idealized Beauty,3,2,0,1,0,0.7428804356760916,0.6666666666666666,0.0,0.0,0.0,,3,1,Limited positive samples.
-vit-mlp,Sensual Representation,4,3,0,1,0,0.5987030111176079,0.75,0.0,0.0,0.0,,4,1,Limited positive samples.
+vit-mlp,Classical Idealization,4,3,0,1,0,0.4534181739499484,0.75,,0.0,0.0,,3,1,Limited positive samples.
+vit-mlp,Heroic Masculinity,4,4,0,0,0,0.17744038713959204,1.0,,,,,2,0,No positive test samples.
+vit-mlp,Idealized Beauty,3,2,0,1,0,0.7428804356760916,0.6666666666666666,,0.0,0.0,,3,1,Limited positive samples.
+vit-mlp,Sensual Representation,4,3,0,1,0,0.5987030111176079,0.75,,0.0,0.0,,4,1,Limited positive samples.
 vit-mlp,Aristocratic Elegance,5,2,1,0,2,0.6100152920302404,0.8,0.6666666666666666,1.0,0.8,,8,2,Limited positive samples.
-vit-mlp,Androgynous Beauty,6,6,0,0,0,0.15597826293771563,1.0,0.0,0.0,0.0,,2,0,No positive test samples.
-vit-mlp,Commercial Male Beauty,4,4,0,0,0,0.17681215316509383,1.0,0.0,0.0,0.0,,1,0,No positive test samples.
-vit-mlp,Non-Western Aesthetics,6,4,0,2,0,0.5720901442685902,0.6666666666666666,0.0,0.0,0.0,,6,2,Limited positive samples.
+vit-mlp,Androgynous Beauty,6,6,0,0,0,0.15597826293771563,1.0,,,,,2,0,No positive test samples.
+vit-mlp,Commercial Male Beauty,4,4,0,0,0,0.17681215316509383,1.0,,,,,1,0,No positive test samples.
+vit-mlp,Non-Western Aesthetics,6,4,0,2,0,0.5720901442685902,0.6666666666666666,,0.0,0.0,,6,2,Limited positive samples.
 vit-mlp,Expressive Masculinity,6,0,2,0,4,0.4855430489908214,0.6666666666666666,0.6666666666666666,1.0,0.8,,18,4,
-vit-mlp,Everyday Masculinity,5,4,0,1,0,0.43796475001891866,0.8,0.0,0.0,0.0,,6,1,Limited positive samples.
+vit-mlp,Everyday Masculinity,5,4,0,1,0,0.43796475001891866,0.8,,0.0,0.0,,6,1,Limited positive samples.
