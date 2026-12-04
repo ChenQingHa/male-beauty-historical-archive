@@ -1,129 +1,69 @@
 # Male Beauty Historical Archive
 
-Can CLIP recognize ideas of male beauty from different times and cultures? Where does it get things wrong?
+**[Explore the interactive project](https://chenqingha.github.io/male-beauty-historical-archive/)**
 
-[Presentation](presentation/index.html) · Download the repository and open this file in a browser.
+The website is the main presentation of this project. It includes the complete research process, interactive experiments, four evaluation metrics, and their corresponding findings.
 
-## What I tried
+Can a general-purpose vision-language model recognize historically and culturally specific ideas of male beauty from images? To what extent can it recognize them, and where does it fail?
 
-I labeled 37 artworks, then expanded to 106. Each round used one training set and one test set shared by all models. The tables count correct answers out of the known test answers across seven shared categories. Detailed results cover all ten.
+## Let's try. (Out of curiosity.)
+
+Having learned a few machine learning techniques in this course, I wanted to see how far they could take me. I labeled 37 artworks, then expanded to 106. I compared a linear classifier with a small neural network, then compared image features from frozen CLIP and ImageNet ViT. Each round kept one fixed test set for every model.
 
 ## Beauty isn't always Yes or No.
 
-**Before asking whether AI can recognize beauty, I found that even labeling beauty was difficult.** For some artworks, I found too few sources, and the distance between my own context and theirs made it hard to judge confidently what counted as beauty in that time and culture.
-
-| Round and set | Yes | No | Uncertain |
-|---|---:|---:|---:|
-| 37 images · all | 65 | 205 | 100 |
-| 37 images · test (7 images) | 12 | 35 | 23 |
-| 106 images · all | 188 | 552 | 320 |
-| 106 images · test (21 images) | 39 | 113 | 58 |
-
-These counts cover all ten categories. All ten had enough training data to produce predictions. The model learns from the Yes and No answers only.
-
-| Main accuracy | Possible test answers | Outside the seven shared categories | Uncertain among the seven | Scored |
-|---|---:|---:|---:|---:|
-| 37-image round | 7 × 10 = 70 | −21 | −16 | **33** |
-| 106-image round | 21 × 10 = 210 | −63 | −43 | **104** |
-
-The excluded categories still appear in the detailed results. There were no missing test labels or unavailable predictions. Uncertain labels are not counted in the accuracy calculation. The results therefore reflect only the labels I could confidently assign. Leaving out uncertain cases may change the reported accuracy.
-
-<details>
-<summary>Counts by category</summary>
-
-**37-image round**
-
-| Category | All Yes / No / Uncertain | Test Yes / No / Uncertain |
-|---|---:|---:|
-| Classical Idealization | 4 / 18 / 15 | 1 / 3 / 3 |
-| Heroic Masculinity | 2 / 24 / 11 | 0 / 4 / 3 |
-| Idealized Beauty | 4 / 11 / 22 | 1 / 2 / 4 |
-| Sensual Representation | 5 / 18 / 14 | 1 / 3 / 3 |
-| Aristocratic Elegance | 10 / 14 / 13 | 2 / 3 / 2 |
-| Androgynous Beauty | 2 / 31 / 4 | 0 / 6 / 1 |
-| Commercial Male Beauty | 1 / 28 / 8 | 0 / 4 / 3 |
-| Non-Western Aesthetics | 8 / 27 / 2 | 2 / 4 / 1 |
-| Expressive Masculinity | 22 / 11 / 4 | 4 / 2 / 1 |
-| Everyday Masculinity | 7 / 23 / 7 | 1 / 4 / 2 |
-
-**106-image round**
-
-| Category | All Yes / No / Uncertain | Test Yes / No / Uncertain |
-|---|---:|---:|
-| Classical Idealization | 8 / 55 / 43 | 2 / 11 / 8 |
-| Heroic Masculinity | 6 / 68 / 32 | 2 / 12 / 7 |
-| Idealized Beauty | 10 / 44 / 52 | 2 / 10 / 9 |
-| Sensual Representation | 11 / 57 / 38 | 2 / 12 / 7 |
-| Aristocratic Elegance | 36 / 29 / 41 | 7 / 6 / 8 |
-| Androgynous Beauty | 7 / 85 / 14 | 0 / 17 / 4 |
-| Commercial Male Beauty | 4 / 67 / 35 | 2 / 15 / 4 |
-| Non-Western Aesthetics | 36 / 65 / 5 | 8 / 13 / 0 |
-| Expressive Masculinity | 48 / 37 / 21 | 10 / 7 / 4 |
-| Everyday Masculinity | 22 / 45 / 39 | 4 / 10 / 7 |
-
-</details>
+**Before asking whether AI can recognize beauty, I found that even labeling beauty was difficult.** Some works had too few sources, and the distance between my own context and theirs made it hard to judge what counted as beauty. I kept all ten categories and skipped Uncertain answers when training and scoring. The main scores compare the same seven categories, with 33 known test answers in the first round and 104 in the second.
 
 ## What I found
 
-### 1. Does a small neural network help?
+**Does a small neural network help?** It never got more answers right overall. It did find one extra Yes with ViT in the first round.
 
-I kept the image features the same and changed the classifier.
+**Do different image features help?** CLIP and ViT were at most one correct answer apart. In the second round, ViT's Yes answers were more often right, while CLIP found more of my Yes labels.
 
-| Round | Image features | Linear | Small neural network |
-|---|---|---:|---:|
-| 37 images | CLIP | 24/33 | 23/33 |
-| 37 images | ImageNet ViT | 24/33 | 24/33 |
-| 106 images | CLIP | 81/104 | 79/104 |
-| 106 images | ImageNet ViT | 82/104 | 79/104 |
-
-I don't see a clear reason to use the small network here. It found one extra Yes with ViT in the first round, and it never got more answers right overall.
-
-### 2. Do different image features help?
-
-I kept the classifier type the same and compared CLIP with ImageNet ViT.
-
-| Round | Classifier | CLIP | ImageNet ViT |
-|---|---|---:|---:|
-| 37 images | Linear | 24/33 | 24/33 |
-| 37 images | Small neural network | 23/33 | 24/33 |
-| 106 images | Linear | 81/104 | 82/104 |
-| 106 images | Small neural network | 79/104 | 79/104 |
-
-I can't pick a clear winner. In the second round, ViT's Yes answers were more often right, while CLIP found more of my Yes labels. They were never more than one correct answer apart overall.
+Use the interactive website to switch between all four metrics and see how the comparisons change.
 
 <details>
-<summary>How the four scores are calculated</summary>
+<summary>All four scores and what they show</summary>
 
-| Metric | What it asks | Formula |
+| Round | Model | Accuracy | Precision | Recall | F1-score |
+|---|---|---:|---:|---:|---:|
+| 37 images | CLIP + Linear | 72.7% (24/33) | 71.4% | 41.7% | 52.6% |
+| 37 images | CLIP + Small neural network | 69.7% (23/33) | 66.7% | 33.3% | 44.4% |
+| 37 images | ImageNet ViT + Linear | 72.7% (24/33) | 71.4% | 41.7% | 52.6% |
+| 37 images | ImageNet ViT + Small neural network | 72.7% (24/33) | 66.7% | 50.0% | 57.1% |
+| 106 images | CLIP + Linear | 77.9% (81/104) | 68.8% | 62.9% | 65.7% |
+| 106 images | CLIP + Small neural network | 76.0% (79/104) | 66.7% | 57.1% | 61.5% |
+| 106 images | ImageNet ViT + Linear | 78.8% (82/104) | 74.1% | 57.1% | 64.5% |
+| 106 images | ImageNet ViT + Small neural network | 76.0% (79/104) | 75.0% | 42.9% | 54.5% |
+
+| Metric | Changing the classifier | Changing the image features |
 |---|---|---|
-| Accuracy | How many predictions were correct? | (TP + TN) / scored answers |
-| Precision | How many predicted Yes labels were correct? | TP / (TP + FP) |
-| Recall | How many actual Yes labels were found? | TP / (TP + FN) |
-| F1-score | How well did the model balance precision and recall? | 2 × TP / (2 × TP + FP + FN) |
+| Accuracy | The small network tied once and scored lower three times. | CLIP and ViT were at most one correct answer apart. |
+| Precision | The small network improved slightly in one comparison, with ViT in the second round. | They tied in the first round. ViT's Yes answers were more often right in the second. |
+| Recall | With ViT, the small network found one extra Yes in the first round. It found fewer in the other three comparisons. | CLIP found more Yes labels with either classifier in the second round. ViT found more with the small network in the first. |
+| F1-score | The small network scored higher once, with ViT in the first round. | CLIP scored higher with either classifier in the second round. In the first round, the linear models tied and ViT scored higher with the small network. |
 
-TP is a correct Yes, TN a correct No, FP a Yes predicted for a No, and FN a No predicted for a Yes. Overall results pool all known answers across the seven shared categories before calculating each score (**micro averaging**). Per-category scores use only that category. Uncertain is excluded throughout. A zero denominator gives **N/A** (a blank CSV field).
+Each overall score pools the known test answers across the seven shared categories before calculating the metric (micro averaging). Accuracy counts all correct answers. Precision starts from predicted Yes answers, recall starts from human Yes answers, and F1 balances precision and recall. Blank scores mean the metric had no relevant cases.
 
-[37-image scores](results/pilot/metrics.csv) · [106-image scores](results/expanded/metrics.csv)
+[37-image results](results/pilot/metrics.csv) | [106-image results](results/expanded/metrics.csv)
 
 </details>
 
-## Back to the big question
-
-The scores show how often the models agreed with my labels. Some categories had few or no Yes examples in the test set. Judging the historical and cultural meaning of male beauty needs more artworks, sources, and perspectives.
-
 ## Run it
 
-With Python 3.11 or newer, run these commands from the repository folder:
+With Python 3.11 or newer, run these from the repository folder:
 
 ```sh
 python -m pip install -r requirements.txt
 python src/run.py
 ```
 
-The run uses the saved image features and writes new results to `reproduced/`.
+This uses the saved image features and writes a fresh copy of the results to `reproduced/`.
 
-- [Data](data/) contains the human labels, image features, and artwork sources.
-- [Code](src/) contains the two classifiers, training, and test scoring. Start with `run.py`.
-- [Results](results/) contains the split lists, predictions, and scores.
+[Source code](src/) | [Annotations and features](data/) | [Artwork sources](data/artworks.csv) | [Saved results](results/)
 
-To rebuild the features, obtain the matching images listed in [artworks.csv](data/artworks.csv) and check `python src/extract_features.py --help`. This optional step needs `transformers==4.57.6`, Pillow, safetensors, and access to the checkpoints. [Cover image from The Met](https://www.metmuseum.org/art/collection/search/283170)
+## FAIL.
+
+**The big question remains unanswered.** I tested how often the models agreed with my labels. Some categories had few or no Yes examples in the test set. Studying the bigger question would take more images, more reading, and a wider range of cultures and periods.
+
+**A starting point, not an answer.**
