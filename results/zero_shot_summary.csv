@@ -1,8 +1,0 @@
-run,images,comparison,count_type,count,total,development_source
-Initial pilot,3,Simple vs historical,Changed predictions,5,9,results/predictions.csv
-Reviewed image set,21,Simple vs historical,Changed predictions,28,63,reviewed_v01/results/predictions.csv
-Three-wording comparison,21,Basic vs descriptive,Changed predictions,49,126,final_clip/results/prompt_stability.csv
-Three-wording comparison,21,Basic vs historical,Changed predictions,43,126,final_clip/results/prompt_stability.csv
-Three-wording comparison,21,Descriptive vs historical,Changed predictions,28,126,final_clip/results/prompt_stability.csv
-Earlier zero-shot scoring,37,Zero-shot CLIP,Correct answers,100,182,phase2/results/reviewed_pilot/zero_shot_metrics.csv
-Earlier zero-shot scoring,106,Zero-shot CLIP,Correct answers,321,740,phase2/results/expanded/zero_shot_metrics.csv

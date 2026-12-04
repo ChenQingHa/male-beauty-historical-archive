@@ -6,38 +6,39 @@ Can CLIP recognize ideas of male beauty from different times and cultures? Where
 
 ## What I tried
 
-I first changed the words I gave CLIP. Then I labeled 37 artworks, expanded to 106, and compared two image models and two classifiers.
+I labeled 37 artworks, then expanded to 106. Each round used one training set and one test set shared by all models. The tables count correct answers out of the known test answers across seven shared categories. Detailed results cover all ten.
 
 ## What I found
 
-### 1. Does changing the prompt make a difference?
+### 1. Does a small neural network help?
 
-I asked CLIP about six visible attributes in 21 images using three prompt styles. CLIP made its predictions without training on these images.
+I kept the image features the same and changed the classifier.
 
-| Prompt comparison | Predictions that changed |
-|---|---:|
-| Basic vs. descriptive | 49/126 |
-| Basic vs. historical | 43/126 |
-| Descriptive vs. historical | 28/126 |
+| Round | Image features | Linear | Small neural network |
+|---|---|---:|---:|
+| 37 images | CLIP | 24/33 | 23/33 |
+| 37 images | ImageNet ViT | 24/33 | 24/33 |
+| 106 images | CLIP | 81/104 | 79/104 |
+| 106 images | ImageNet ViT | 82/104 | 79/104 |
 
-Wording changed what CLIP predicted. This comparison measured agreement between prompts. It did not establish which wording was more accurate. [Earlier prompt runs and separate zero-shot scoring](results/zero_shot_summary.csv)
+The small neural network tied once and scored lower in the other three comparisons.
 
-### 2. Does changing the model or classifier help?
+### 2. Do different image features help?
 
-Within each round, the four models used the same training and test images. The table counts correct answers out of the known test answers across seven shared categories. The detailed results cover all ten.
+I kept the classifier type the same and compared CLIP with ImageNet ViT.
 
-| Model | 37 images | 106 images |
-|---|---:|---:|
-| CLIP + Linear | 24/33 | 81/104 |
-| CLIP + Small neural network | 23/33 | 79/104 |
-| ImageNet ViT + Linear | 24/33 | 82/104 |
-| ImageNet ViT + Small neural network | 24/33 | 79/104 |
+| Round | Classifier | CLIP | ImageNet ViT |
+|---|---|---:|---:|
+| 37 images | Linear | 24/33 | 24/33 |
+| 37 images | Small neural network | 23/33 | 24/33 |
+| 106 images | Linear | 81/104 | 82/104 |
+| 106 images | Small neural network | 79/104 | 79/104 |
 
-The four models performed similarly. A more complex classifier did not improve the overall results in these experiments.
+The image models tied twice. ImageNet ViT got one more answer right in each of the other two comparisons.
 
 ## Back to the big question
 
-The experiments show how much the predictions changed and how often the models agreed with my labels. Some categories had few or no Yes examples in the test set. Judging the historical and cultural meaning of male beauty needs more artworks, sources, and perspectives.
+The scores show how often the models agreed with my labels. Some categories had few or no Yes examples in the test set. Judging the historical and cultural meaning of male beauty needs more artworks, sources, and perspectives.
 
 ## Run it
 

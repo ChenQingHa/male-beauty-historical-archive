@@ -21,14 +21,6 @@ function score(row, metric) {
 
 function showResults() {
   const roundNames = {reviewed_pilot:"37 images",expanded:"106 images"};
-  const results = document.getElementById("model-results");
-  const modelRows = new Map();
-  for (const [key,label] of [["clip-linear","CLIP + Linear"],["clip-mlp","CLIP + Small neural network"],
-                              ["vit-linear","ImageNet ViT + Linear"],["vit-mlp","ImageNet ViT + Small neural network"]]) {
-    const row = results.insertRow();
-    cell(row, label);
-    modelRows.set(key, row);
-  }
   for (const [round, data] of Object.entries(study.rounds)) {
     const overall = data.metrics.filter(r => r.label === "micro");
     const diagram = document.createElement("div");
@@ -44,7 +36,21 @@ function showResults() {
     }
     diagram.append(bar);
     el("split-diagram").append(diagram);
-    for (const metric of overall) score(modelRows.get(metric.model), metric);
+    const result = name => overall.find(r=>r.model===name);
+    for (const [encoder,name] of [["clip","CLIP"],["vit","ImageNet ViT"]]) {
+      const row = el("classifier-results").insertRow();
+      cell(row,roundNames[round]);
+      cell(row,name);
+      score(row,result(encoder+"-linear"));
+      score(row,result(encoder+"-mlp"));
+    }
+    for (const [head,name] of [["linear","Linear"],["mlp","Small neural network"]]) {
+      const row = el("encoder-results").insertRow();
+      cell(row,roundNames[round]);
+      cell(row,name);
+      score(row,result("clip-"+head));
+      score(row,result("vit-"+head));
+    }
   }
 }
 
