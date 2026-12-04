@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Male Beauty Historical Archive</title>
+<style>
+:root{color-scheme:light;--ink:#172821;--paper:#f6f7f2;--line:#cbd5ca}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+header{background:#162e24;color:white;padding:2rem max(5vw,1.25rem)}main,.hero{max-width:1000px;margin:auto}main{padding:0 1.15rem}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.13;margin:.3rem 0 .65rem}h1{font-size:clamp(2.6rem,6vw,5rem);max-width:13ch}h2{font-size:clamp(1.7rem,4vw,2.7rem)}h3{font-size:1.25rem}
+p{margin:.5rem 0 .85rem;max-width:75ch}a{color:inherit;text-underline-offset:.2em}section{padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.pair,.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}.hero{align-items:center}
+figure{margin:0}figure img{display:block;width:100%;height:clamp(12rem,34vw,21rem);object-fit:contain;background:#e7efe6}header figure img{background:#102419}figcaption{font-size:.875rem;margin-top:.35rem}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.45rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e7efe6}
+.evidence-drawer{margin:1rem 0}.evidence-drawer summary{cursor:pointer;color:#285345}.evidence-drawer details{margin:.5rem 0}.evidence-content{padding:.5rem .85rem;border-left:2px solid var(--line)}
+.evidence-filters{display:flex;flex-wrap:wrap;gap:.65rem;margin:.5rem 0}.evidence-filters label{display:grid;max-width:100%}.evidence-filters select{font:inherit;max-width:100%;width:100%}
+.split-diagram{display:grid;gap:.45rem;max-width:36rem;margin:.75rem 0 1rem}
+.split-bar{display:flex;min-height:1.75rem;border-radius:.35rem;overflow:hidden}
+.split-bar span{padding:.15rem .4rem;white-space:nowrap}.split-bar span:first-child{background:#315c4d;color:#fff}.split-bar span:last-child{background:#e5c595;color:#172821}
+@media(max-width:620px){.hero,.pair{grid-template-columns:1fr}}
+.project-title{margin:0 0 1rem;font-weight:650}
+.research-question{font-family:Georgia,serif;font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.16;font-weight:normal;margin:0;max-width:none}
+.research-question span{display:block}.research-question span+span{margin-top:.65em}
+.experimental-conclusion{margin-top:1rem;padding:.75rem 1rem;background:#e7efe6;border-left:3px solid #204d3d}
+.try-list,.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:1rem 0}
+.try-list p,.needs p{margin:0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem}
+.try-list p{background:#e7efe6}
+.score-bar{display:block;width:100%;height:.3rem;margin:.25rem 0;background:#e1e9e1;border-radius:1rem;overflow:hidden}
+.score-bar i{display:block;height:100%;background:#437764;border-radius:inherit}
+.chart-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.chart-heading label{margin-left:auto;display:flex;align-items:center;gap:.4rem;font-size:.875rem}
+.chart-heading select{min-height:44px;font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:.35rem;padding:.25rem}
+.metric-explanation{font-size:.875rem;margin:.25rem 0 .55rem}
+.research-conclusion{margin:1.6rem 0;padding:clamp(1.25rem,5vw,3rem);background:#162e24;color:#fff4df;border-radius:.65rem}
+.research-conclusion .fail{font-size:clamp(5rem,16vw,11rem);line-height:.85;color:#f4bd7d;margin:0 0 .45em}
+.research-conclusion .big-question{font:normal clamp(1.6rem,4vw,2.7rem)/1.1 Georgia,serif}
+.research-conclusion .needs p{border-color:#738d7a}
+.needs strong{display:block;color:#f4bd7d}
+.research-conclusion .last-line{margin:1.4rem 0 0;font:normal clamp(1.45rem,3vw,2.25rem)/1.15 Georgia,serif}
+</style>
+</head>
+<body>
+<header><div class="hero"><div><p class="project-title">Male Beauty Historical Archive</p><h1 class="research-question"><span>Can a general-purpose vision-language model recognize historically and culturally specific ideas of male beauty from images?</span><span>To what extent can it recognize them, and where does it fail?</span></h1></div>
+<figure><img src="cover.jpg" alt="Actor in samurai armor"><figcaption>Suzuki Shin’ichi · <cite>Actor in Samurai Armor</cite> · 1870s · <a href="https://www.metmuseum.org/art/collection/search/283170">The Metropolitan Museum of Art</a></figcaption></figure></div></header>
+<main>
+<section><h2>Let's try. (Out of curiosity.)</h2>
+<p>Having learned a few machine learning techniques in this course, I wanted to see how far they could take me.</p>
+<div class="try-list"><p><strong>Change the classifier</strong><br>Linear vs. small neural network</p><p><strong>Change the image features</strong><br>CLIP vs. ImageNet ViT</p></div>
+<p>Not quite an answer to the big question, but a technical starting point.</p>
+</section>
+<section><h2>The artworks and their labels</h2>
+<p><strong>37 images, then 106.</strong> I marked ten attributes Yes, No, or Uncertain. All ten appear in the detailed results. The main scores use the same seven attributes in both rounds.</p>
+<p>All models were evaluated on the same test images. Models that required training were trained on the same training set.</p>
+<div class="split-diagram" id="split-diagram" aria-label="Training and test images in each round"></div>
+</section>
+<section><h2>Beauty isn't always Yes or No.</h2>
+<p><strong>Before asking whether AI can recognize beauty, I found that even labeling beauty was difficult.</strong> For some artworks, I found too few sources, and the distance between my own context and theirs made it hard to judge confidently what counted as beauty in that time and culture.</p>
+<div class="scroll"><table><thead><tr><th>Round and set</th><th>Yes</th><th>No</th><th>Uncertain</th></tr></thead><tbody>
+<tr><td>37 images · all</td><td>65</td><td>205</td><td>100</td></tr>
+<tr><td>37 images · test</td><td>12</td><td>35</td><td>23</td></tr>
+<tr><td>106 images · all</td><td>188</td><td>552</td><td>320</td></tr>
+<tr><td>106 images · test</td><td>39</td><td>113</td><td>58</td></tr>
+</tbody></table></div>
+<p>All ten categories appear in the detailed results. For the main comparison:</p>
+<div class="scroll"><table><thead><tr><th>Round</th><th>All test answers</th><th>Outside seven shared categories</th><th>Uncertain among the seven</th><th>Scored</th></tr></thead><tbody>
+<tr><td>37 images</td><td>70</td><td>−21</td><td>−16</td><td><strong>33</strong></td></tr>
+<tr><td>106 images</td><td>210</td><td>−63</td><td>−43</td><td><strong>104</strong></td></tr>
+</tbody></table></div>
+<p>The models learn from Yes and No answers only. Uncertain labels are not counted in the accuracy calculation. The results therefore reflect only the labels I could confidently assign. Leaving out uncertain cases may change the reported accuracy.</p>
+<details class="evidence-drawer"><summary>Counts by category</summary><div id="annotation-counts" class="evidence-content"></div></details>
+</section>
+<p id="status" role="status" hidden></p>
+<section><div class="chart-heading"><h2>Does a small neural network help?</h2><label>Metric<select id="classifier-metric"></select></label></div>
+<p>I kept the image features the same and changed the classifier.</p>
+<p class="metric-explanation" id="classifier-explanation" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Round</th><th>Image features</th><th>Linear</th><th>Small neural network</th></tr></thead><tbody id="classifier-results"></tbody></table></div>
+<p class="experimental-conclusion" id="classifier-conclusion" aria-live="polite"></p>
+</section>
+<section><div class="chart-heading"><h2>Do different image features help?</h2><label>Metric<select id="encoder-metric"></select></label></div>
+<p>I kept the classifier type the same and compared CLIP with ImageNet ViT.</p>
+<p class="metric-explanation" id="encoder-explanation" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Round</th><th>Classifier</th><th>CLIP</th><th>ImageNet ViT</th></tr></thead><tbody id="encoder-results"></tbody></table></div>
+<p class="experimental-conclusion" id="encoder-conclusion" aria-live="polite"></p>
+</section>
+<details class="evidence-drawer" id="model-evidence">
+<summary>Curious about the details?</summary>
+<div class="evidence-content">
+<details><summary>Overall results and model comparisons</summary>
+<div class="scroll"><table><thead><tr><th>Round</th><th>Model</th><th>Correct / scored</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr></thead><tbody id="evidence-overall"></tbody></table></div>
+</details>
+<div class="evidence-filters">
+<label>Round<select id="evidence-round"></select></label>
+<label>Model<select id="evidence-model"></select></label>
+</div>
+<details><summary>Results by aesthetic attribute</summary>
+<p class="metric-explanation">N/A means the metric has no relevant cases, or there was insufficient data to score it.</p>
+<div class="scroll"><table><thead><tr><th>Attribute</th><th>Correct / scored</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Note</th></tr></thead><tbody id="evidence-attributes"></tbody></table></div>
+</details>
+<details><summary>Individual image predictions</summary>
+<div class="evidence-filters"><label>Artwork<select id="evidence-image"></select></label></div>
+<p id="evidence-image-count"></p>
+<div class="scroll"><table><thead><tr><th>Attribute</th><th>Human label</th><th>Prediction</th><th>Result</th></tr></thead><tbody id="evidence-image-results"></tbody></table></div>
+</details>
+</div>
+</details>
+<section class="research-conclusion" aria-labelledby="fail"><h2 class="fail" id="fail">FAIL.</h2>
+<p class="big-question"><strong>The big question remains unanswered.</strong></p>
+<p>I tested the models, but model performance is only one small part of the question.</p>
+<p>Some categories had few or no Yes examples in the test set.</p>
+<div class="needs">
+<p><strong>More images</strong>A larger dataset.</p>
+<p><strong>More reading</strong>Historical and scholarly sources.</p>
+<p><strong>More cultures</strong>Western and non-Western perspectives.</p>
+<p><strong>More context</strong>Different periods and meanings.</p>
+</div>
+<p class="last-line"><strong>A starting point, not an answer.</strong></p>
+</section>
+</main>
+<script src="comparative_data.js"></script>
+<script src="evidence_predictions.js"></script>
+<script src="comparative.js"></script>
+</body>
+</html>
